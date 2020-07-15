@@ -6,7 +6,7 @@
 - `dev`: Test server 연동된 branch
 - `release-X.X.X`: `main` merge 이전 최종 확인 branch
 
-### Branch 네이밍 (ex: `feat#4-markdown-parser`)
+### Branch 네이밍 (ex: `feat/#4-markdown-parser`)
 
 #### `<head>/#<issue number>-<pr title>`
 
