@@ -2,8 +2,8 @@
 
 > 로그는 표시를 위해 남긴다. 프로그램 개발이나 운영 시 발생하는 문제점을 추적 하거나 운영 상태를 모니터링 하는 정보를 기록하는 것이다.
 
-- 로그 수집의 목적을 명확히 하여 추가할 로그량을 최소화 해야 합니다.
-- 로그를 수집하는 위치를 결정할 때는 DB table, Server, Client 순이어야 하며 되도록 단말 로그량을 줄여야 합니다.
+- 저희 팀은 access, api, db, error 4개의 파일 형태로 로그를 남기기로 했고, 추후에 ELK를 적용하여 로그를 검색할 예정입니다.
+- 현재는 logback을 사용하고 있는데 추후에 성능이 더 좋은 log4j2로 마이그레이션 할 예정입니다.
 
 ### logback
 
@@ -125,7 +125,7 @@ server:
     basedir: /[tomcat base directory]/
 ```
 
-- 우리 팀의 로그 전략에 맞는 파일 생성과 패턴을 활용하기 위해 logback-access.xml을 활용하는 방법을 사용했습니다.
+- 저희 팀의 로그 전략에 맞는 파일 생성과 패턴을 활용하기 위해 logback-access.xml을 활용하는 방법을 사용했습니다.
 - tomcat을 이용하여 logback을 사용하기 위해서는 tomcat에 logbackValve를 연결해야 합니다.
 - web.xml을 활용하는 방법이 있는데 springboot에서는 configuration을 이용하여 web.xml에 설정을 추가해야하기 때문에 tomcat만 설정하는 코드를 구현했습니다.
 
